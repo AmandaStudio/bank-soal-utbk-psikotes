@@ -24,10 +24,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Dependencies & Add Android
+      - name: Install Dependencies, Generate Assets & Add Android
         run: |
           npm install
+          npm install @capacitor/assets
           npx cap add android
+          if [ -d "assets" ]; then
+            npx capacitor-assets generate --android
+          fi
           npx cap sync android
 
       - name: Inject AdMob App ID into AndroidManifest
@@ -39,7 +43,7 @@ jobs:
       - name: Generate Release Keystore & Build Signed APK
         run: |
           cd android
-          keytool -genkey -v -keystore release-key.jks -alias my-key-alias -keyalg RSA -keysize 2048 -validity 10000 -storepass android123 -keypass android123 -dname "CN=Developer, OU=App, O=Studio, L=Jakarta, S=Jakarta, C=ID"
+          keytool -genkey -v -keystore release-key.jks -alias my-key-alias -keyalg RSA -keysize 2048 -validity 10000 -storepass android123 -keypass android123 -dname "CN=AmandaStudio, OU=App, O=AmandaStudio, L=Jakarta, S=Jakarta, C=ID"
           ./gradlew assembleRelease
           jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore release-key.jks -storepass android123 app/build/outputs/apk/release/app-release-unsigned.apk my-key-alias
           $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/zipalign -v 4 app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/BankSoalUTBK-Release.apk
