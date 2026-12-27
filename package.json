@@ -1,0 +1,14 @@
+{
+  "name": "bank-soal-utbk-psikotes",
+  "version": "1.0.0",
+  "description": "Bank Soal UTBK & Psikotes SMA/SMK",
+  "scripts": {
+    "build": "echo 'Static HTML ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor-community/admob": "^6.0.0"
+  }
+}
