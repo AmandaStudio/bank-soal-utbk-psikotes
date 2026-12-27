@@ -42,23 +42,20 @@ jobs:
           sed -i 's/versionCode 1/versionCode 2/g' android/app/build.gradle
           sed -i 's/versionName "1.0"/versionName "1.1"/g' android/app/build.gradle
 
-      - name: Build Signed Release APK
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      - name: Generate Keystore & Build Signed Release APK
         run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+          keytool -genkey -v -keystore android/app/release.keystore -alias amandastudio -keyalg RSA -keysize 2048 -validity 10000 -storepass android123 -keypass android123 -dname "CN=AmandaStudio, OU=Dev, O=AmandaStudio, L=Bekasi, S=Jawa Barat, C=ID"
           cd android
           ./gradlew assembleRelease \
             -Pandroid.injected.signing.store.file=$(pwd)/app/release.keystore \
-            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+            -Pandroid.injected.signing.store.password=android123 \
+            -Pandroid.injected.signing.key.alias=amandastudio \
+            -Pandroid.injected.signing.key.password=android123
 
-      - name: Upload Release APK Artifact
+      - name: Upload Release APK & Keystore Artifact
         uses: actions/upload-artifact@v4
         with:
           name: BankSoalUTBK-Release-v2
-          path: android/app/build/outputs/apk/release/app-release.apk
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/release.keystore
