@@ -1,0 +1,9 @@
+{
+  "appId": "com.amandastudio.banksoalutbk",
+  "appName": "Bank Soal UTBK & Psikotes",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
