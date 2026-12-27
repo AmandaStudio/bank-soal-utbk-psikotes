@@ -1314,5 +1314,72 @@
       }
     });
   </script>
+  <script>
+  const AD_CONFIG = {
+    bannerId: 'ca-app-pub-3864857784525329/1681393381',
+    interstitialId: 'ca-app-pub-3864857784525329/4040321238',
+    rewardedId: 'ca-app-pub-3864857784525329/5784289929',
+    isTesting: false // Ubah ke true saat menguji di HP sendiri agar akun aman dari klik tidak valid
+  };
+
+  async function initAdMob() {
+    if (!window.Capacitor || !window.Capacitor.Plugins.AdMob) return;
+    const { AdMob, BannerAdSize, BannerAdPosition } = window.Capacitor.Plugins;
+
+    try {
+      await AdMob.initialize({ initializeForTesting: AD_CONFIG.isTesting });
+
+      // 1. Tampilkan Banner di bagian bawah layar
+      await AdMob.showBanner({
+        adId: AD_CONFIG.bannerId,
+        adSize: BannerAdSize.ADAPTIVE_BANNER,
+        position: BannerAdPosition.BOTTOM_CENTER,
+        margin: 0,
+        isTesting: AD_CONFIG.isTesting
+      });
+
+      // 2. Siapkan Interstitial & Rewarded di latar belakang
+      await AdMob.prepareInterstitial({ adId: AD_CONFIG.interstitialId, isTesting: AD_CONFIG.isTesting });
+      await AdMob.prepareRewardVideoAd({ adId: AD_CONFIG.rewardedId, isTesting: AD_CONFIG.isTesting });
+    } catch (err) {
+      console.error('AdMob Init Error:', err);
+    }
+  }
+
+  // Panggil fungsi ini saat tombol "Selesai Ujian / Lihat Skor" diklik
+  async function showExamInterstitial() {
+    if (!window.Capacitor || !window.Capacitor.Plugins.AdMob) return;
+    const { AdMob } = window.Capacitor.Plugins;
+    try {
+      await AdMob.showInterstitial();
+      await AdMob.prepareInterstitial({ adId: AD_CONFIG.interstitialId, isTesting: AD_CONFIG.isTesting });
+    } catch (e) {
+      console.log('Interstitial belum siap:', e);
+    }
+  }
+
+  // Panggil fungsi ini saat tombol "Lihat Pembahasan (Tonton Iklan)" diklik
+  async function showExplanationRewarded(onRewardSuccess) {
+    if (!window.Capacitor || !window.Capacitor.Plugins.AdMob) {
+      if (typeof onRewardSuccess === 'function') onRewardSuccess();
+      return;
+    }
+    const { AdMob } = window.Capacitor.Plugins;
+    try {
+      const listener = await AdMob.addListener('onRewardedVideoAdReward', () => {
+        if (typeof onRewardSuccess === 'function') onRewardSuccess();
+        listener.remove();
+      });
+      await AdMob.showRewardVideoAd();
+      await AdMob.prepareRewardVideoAd({ adId: AD_CONFIG.rewardedId, isTesting: AD_CONFIG.isTesting });
+    } catch (e) {
+      console.log('Rewarded belum siap, membuka pembahasan:', e);
+      if (typeof onRewardSuccess === 'function') onRewardSuccess();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initAdMob);
+</script>
+
 </body>
 </html>
