@@ -1380,6 +1380,69 @@
 
   document.addEventListener('DOMContentLoaded', initAdMob);
 </script>
+<script>
+  const AD_CONFIG = {
+    bannerId: 'ca-app-pub-3864857784525329/1681393381',
+    interstitialId: 'ca-app-pub-3864857784525329/4040321238',
+    rewardedId: 'ca-app-pub-3864857784525329/5784289929',
+    isTesting: false
+  };
+
+  async function initAdMob() {
+    if (!window.Capacitor || !window.Capacitor.Plugins.AdMob) return;
+    const { AdMob, BannerAdSize, BannerAdPosition } = window.Capacitor.Plugins;
+
+    try {
+      await AdMob.initialize({ initializeForTesting: AD_CONFIG.isTesting });
+
+      // Tampilkan Banner otomatis di bagian bawah layar
+      await AdMob.showBanner({
+        adId: AD_CONFIG.bannerId,
+        adSize: BannerAdSize.ADAPTIVE_BANNER,
+        position: BannerAdPosition.BOTTOM_CENTER,
+        margin: 0,
+        isTesting: AD_CONFIG.isTesting
+      });
+
+      // Siapkan Interstitial & Rewarded di latar belakang
+      await AdMob.prepareInterstitial({ adId: AD_CONFIG.interstitialId, isTesting: AD_CONFIG.isTesting });
+      await AdMob.prepareRewardVideoAd({ adId: AD_CONFIG.rewardedId, isTesting: AD_CONFIG.isTesting });
+    } catch (err) {
+      console.error('AdMob Init Error:', err);
+    }
+  }
+
+  // Deteksi otomatis saat tombol Selesai/Skor atau Pembahasan diklik
+  document.addEventListener('click', async function (event) {
+    const btn = event.target.closest('button, a');
+    if (!btn || !window.Capacitor || !window.Capacitor.Plugins.AdMob) return;
+
+    const { AdMob } = window.Capacitor.Plugins;
+    const label = (btn.innerText || btn.textContent || '').toLowerCase();
+
+    // 1. Munculkan Interstitial saat klik tombol Selesai / Lihat Skor / Hasil
+    if (label.includes('selesai') || label.includes('skor') || label.includes('hasil') || label.includes('submit')) {
+      try {
+        await AdMob.showInterstitial();
+        await AdMob.prepareInterstitial({ adId: AD_CONFIG.interstitialId, isTesting: AD_CONFIG.isTesting });
+      } catch (e) {
+        console.log('Interstitial belum siap:', e);
+      }
+    }
+
+    // 2. Munculkan Rewarded saat klik tombol Pembahasan / Kunci Jawaban
+    if (label.includes('pembahasan') || label.includes('kunci')) {
+      try {
+        await AdMob.showRewardVideoAd();
+        await AdMob.prepareRewardVideoAd({ adId: AD_CONFIG.rewardedId, isTesting: AD_CONFIG.isTesting });
+      } catch (e) {
+        console.log('Rewarded belum siap:', e);
+      }
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', initAdMob);
+</script>
 
 </body>
 </html>
