@@ -1,0 +1,51 @@
+name: Build Release APK for Amazon Appstore
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Dependencies & Add Android
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Inject AdMob App ID into AndroidManifest
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          ADMOB_APP_ID="ca-app-pub-3940256099942544~3347511713"
+          sed -i "s|</application>|<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>|g" $MANIFEST
+
+      - name: Generate Release Keystore & Build Signed APK
+        run: |
+          cd android
+          keytool -genkey -v -keystore release-key.jks -alias my-key-alias -keyalg RSA -keysize 2048 -validity 10000 -storepass android123 -keypass android123 -dname "CN=Developer, OU=App, O=Studio, L=Jakarta, S=Jakarta, C=ID"
+          ./gradlew assembleRelease
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore release-key.jks -storepass android123 app/build/outputs/apk/release/app-release-unsigned.apk my-key-alias
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)/zipalign -v 4 app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/BankSoalUTBK-Release.apk
+
+      - name: Upload Signed APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BankSoalUTBK-Amazon-APK
+          path: android/app/build/outputs/apk/release/BankSoalUTBK-Release.apk
