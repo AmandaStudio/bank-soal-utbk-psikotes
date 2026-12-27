@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bank Soal UTBK & Psikotes SMA/SMK</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 75px; /* Ruang untuk banner AdMob bawah */
+      min-height: 100vh;
+    }
+
+    /* Header Aplikasi */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .app-subtitle {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    .badge-pro {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Kartu Statistik Atas */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      padding: 12px 8px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 16px 0 10px;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Daftar Kategori Soal */
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cat-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cat-card:active {
+      transform: scale(0.98);
+      border-color: var(--primary);
+    }
+
+    .cat-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .cat-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .cat-info p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-mulai {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    /* Grid Alat Bantu (Rumus & Materi) */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .tool-card:active {
+      background: #f8fafc;
+    }
+
+    .tool-icon {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .tool-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .tool-desc {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Halaman Kuis / Tryout */
+    .hidden {
+      display: none !important;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .btn-back {
+      background: #f1f5f9;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .timer-badge {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    .question-box {
+      background: var(--card);
+      padding: 18px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--secondary);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.4;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.selected {
+      background: #eff6ff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .opt-letter {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 20px;
+    }
+
+    /* Kotak Pembahasan Terkunci (Rewarded AdMob) */
+    .pembahasan-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-reward {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+    }
+
+    .pembahasan-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #166534;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-nav {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-prev {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-next {
+      background: var(--primary);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Utama -->
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <div class="app-title">Bank Soal UTBK & Psikotes</div>
+        <div class="app-subtitle">Latihan Masuk Kuliah & Kerja SMA/SMK</div>
+      </div>
+      <span class="badge-pro">50 Soal + Kunci</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HALAMAN BERANDA -->
+    <section id="home-view">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-total-soal">50</div>
+          <div class="stat-label">Bank Soal</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-selesai">0</div>
+          <div class="stat-label">Tryout Selesai</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-rata">0%</div>
+          <div class="stat-label">Rata-rata Skor</div>
+        </div>
+      </div>
+
+      <div class="section-title">📚 Pilih Kategori Latihan</div>
+      <div class="category-list">
+        <div class="cat-card" onclick="mulaiKuis('pu')">
+          <div class="cat-left">
+            <div class="cat-icon">🧠</div>
+            <div class="cat-info">
+              <h3>Penalaran Umum (UTBK)</h3>
+              <p>10 Soal • Logika & Silogisme</p>
+            </div>
+          </div>
+          <button class="btn-mulai">Mulai</button>
+        </div>
+
+        <div class="cat-card" onclick="mulaiKuis('pk')">
+          <div class="cat-left">
+            <div class="cat-icon">📐</div>
+            <div class="cat-info">
+              <h3>Pengetahuan Kuantitatif</h3>
+              <p>10 Soal • Matematika Dasar & Aljabar</p>
+            </div>
+          </div>
+          <button class="btn-mulai">Mulai</button>
+        </div>
+
+        <div class="cat-card" onclick="mulaiKuis('inggris')">
+          <div class="cat-left">
+            <div class="cat-icon">🌐</div>
+            <div class="cat-info">
+              <h3>Literasi Bahasa Inggris</h3>
+              <p>10 Soal • Reading & Grammar</p>
+            </div>
+          </div>
+          <button class="btn-mulai">Mulai</button>
+        </div>
+
+        <div class="cat-card" onclick="mulaiKuis('deret')">
+          <div class="cat-left">
+            <div class="cat-icon">🔢</div>
+            <div class="cat-info">
+              <h3>Psikotes Deret Angka</h3>
+              <p>10 Soal • Pola Bilangan & Aritmatika</p>
+            </div>
+          </div>
+          <button class="btn-mulai">Mulai</button>
+        </div>
+
+        <div class="cat-card" onclick="mulaiKuis('verbal')">
+          <div class="cat-left">
+            <div class="cat-icon">💬</div>
+            <div class="cat-info">
+              <h3>Psikotes Verbal & Analogi</h3>
+              <p>10 Soal • Sinonim, Antonim & Padanan</p>
+            </div>
+          </div>
+          <button class="btn-mulai">Mulai</button>
+        </div>
+      </div>
+      <div class="section-title">🛠️ Alat Bantu & Ringkasan</div>
+      <div class="tools-grid">
+        <div class="tool-card" onclick="bukaModal('rumus')">
+          <div class="tool-icon">🧮</div>
+          <div class="tool-title">Kalkulator Cepat</div>
+          <p class="tool-desc">Hitung persentase, peluang & rata-rata</p>
+        </div>
+        <div class="tool-card" onclick="bukaModal('materi')">
+          <div class="tool-icon">📖</div>
+          <div class="tool-title">Ringkasan Rumus</div>
+          <p class="tool-desc">Trik cepat UTBK & Psikotes kerja</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN KUIS / TRYOUT -->
+    <section id="quiz-view" class="hidden">
+      <div class="quiz-topbar">
+        <button class="btn-back" onclick="kembaliKeBeranda()">← Keluar</button>
+        <div id="quiz-cat-title" style="font-size:13px; font-weight:700;">Kategori</div>
+        <div class="timer-badge" id="timer-display">15:00</div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="question-box">
+        <div class="q-number" id="q-number">Soal 1 dari 10</div>
+        <div class="q-text" id="q-text">Memuat pertanyaan...</div>
+        <div class="options-list" id="options-list"></div>
+
+        <!-- Fitur Pembahasan + Simulasi Rewarded AdMob -->
+        <div class="pembahasan-wrap" id="pembahasan-wrap">
+          <button class="btn-reward" id="btn-unlock-pembahasan" onclick="tontonIklanPembahasan()">
+            🎬 Tonton Video & Buka Pembahasan
+          </button>
+          <div class="pembahasan-box hidden" id="pembahasan-text"></div>
+        </div>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="btn-nav btn-prev" id="btn-prev" onclick="navigasiSoal(-1)">Sebelumnya</button>
+        <button class="btn-nav btn-next" id="btn-next" onclick="navigasiSoal(1)">Selanjutnya</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN HASIL SKOR -->
+    <section id="result-view" class="hidden">
+      <div class="question-box" style="text-align:center; padding:24px 16px;">
+        <div style="font-size:42px; margin-bottom:8px;">🏆</div>
+        <h2 style="font-size:18px; color:var(--secondary);">Latihan Selesai!</h2>
+        <p id="result-cat-name" style="font-size:13px; color:var(--muted); margin-top:4px;">Penalaran Umum</p>
+
+        <div style="margin:20px auto; width:120px; height:120px; border-radius:50%; background:#eff6ff; border:6px solid var(--primary); display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <div id="result-score" style="font-size:32px; font-weight:800; color:var(--primary);">80</div>
+          <div style="font-size:11px; color:var(--muted);">SKOR AKHIR</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-around; background:#f8fafc; padding:12px; border-radius:12px; margin-bottom:18px; font-size:13px;">
+          <div>✅ Benar: <strong id="res-benar" style="color:var(--success);">8</strong></div>
+          <div>❌ Salah: <strong id="res-salah" style="color:var(--danger);">2</strong></div>
+        </div>
+
+        <button class="btn-nav btn-next" style="width:100%; margin-bottom:10px;" onclick="reviewJawaban()">
+          🔍 Review Soal & Pembahasan
+        </button>
+        <button class="btn-nav btn-prev" style="width:100%;" onclick="kembaliKeBeranda()">
+          🏠 Kembali ke Menu Utama
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL ALAT BANTU (KALKULATOR & RINGKASAN MATERI) -->
+  <div id="tool-modal" class="hidden" style="position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:100; display:flex; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#fff; width:100%; max-width:480px; border-radius:18px; padding:18px; max-height:85vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <h3 id="modal-title" style="font-size:16px; color:var(--secondary);">Alat Bantu</h3>
+        <button onclick="tutupModal()" style="background:#f1f5f9; border:none; width:30px; height:30px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
+      </div>
+      <div id="modal-body" style="font-size:13px; line-height:1.6; color:var(--text);"></div>
+    </div>
+  </div>
+
+  <!-- SLOT BANNER ADMOB BAWAH (STICKY) -->
+  <div id="admob-banner-slot" style="position:fixed; bottom:0; left:0; right:0; height:60px; background:#0f172a; color:#cbd5e1; display:flex; align-items:center; justify-content:center; font-size:11px; z-index:90; border-top:1px solid #334155;">
+    <div style="text-align:center;">
+      <span style="background:#f59e0b; color:#000; padding:1px 5px; border-radius:3px; font-weight:bold; font-size:9px;">IKLAN</span>
+      <span id="admob-banner-status">Ruang Banner AdMob (320x50) • Siap Amazon Appstore</span>
+    </div>
+  </div>
+  <script>
+    const namaKategori = {
+      pu: "Penalaran Umum (UTBK)",
+      pk: "Pengetahuan Kuantitatif",
+      inggris: "Literasi Bahasa Inggris",
+      deret: "Psikotes Deret Angka",
+      verbal: "Psikotes Verbal & Analogi"
+    };
+
+    const bankSoal = {
+      pu: [
+        {
+          tanya: "Semua siswa kelas XII SMA Harapan wajib mengikuti tryout UTBK. Sebagian siswa kelas XII menyukai pelajaran Matematika. Simpulan yang paling tepat adalah...",
+          opsi: [
+            "Semua siswa yang menyukai Matematika mengikuti tryout UTBK.",
+            "Sebagian siswa yang mengikuti tryout UTBK menyukai Matematika.",
+            "Semua siswa kelas XII menyukai Matematika.",
+            "Sebagian siswa yang tidak mengikuti tryout UTBK menyukai Matematika."
+          ],
+          jawaban: 1,
+          pembahasan: "Karena semua siswa kelas XII ikut tryout, dan sebagian dari mereka suka Matematika, maka pasti ada sebagian peserta tryout yang menyukai Matematika."
+        },
+        {
+          tanya: "Jika harga BBM naik, maka ongkos transportasi umum meningkat. Jika ongkos transportasi umum meningkat, maka harga bahan pokok ikut naik. Ternyata harga bahan pokok tidak naik. Kesimpulannya adalah...",
+          opsi: [
+            "Harga BBM naik.",
+            "Ongkos transportasi umum meningkat.",
+            "Harga BBM tidak naik.",
+            "Harga bahan pokok turun drastis."
+          ],
+          jawaban: 2,
+          pembahasan: "Menggunakan silogisme dan modus tollens: P → Q, Q → R, sehingga P → R. Karena ~R (harga bahan pokok tidak naik), maka ~P (harga BBM tidak naik)."
+        },
+        {
+          tanya: "Dalam suatu antrean tiket, Budi berada di urutan ke-7 dari depan dan urutan ke-12 dari belakang. Berapa total orang dalam antrean tersebut?",
+          opsi: ["17 orang", "18 orang", "19 orang", "20 orang"],
+          jawaban: 1,
+          pembahasan: "Total antrean = (posisi dari depan + posisi dari belakang) - 1 = (7 + 12) - 1 = 18 orang (karena Budi dihitung dua kali)."
+        },
+        {
+          tanya: "Tidak ada pengendara motor yang boleh melintas di jalur busway. Sebagian warga Jakarta adalah pengendara motor. Simpulan yang tepat adalah...",
+          opsi: [
+            "Semua warga Jakarta tidak boleh melintas di jalur busway.",
+            "Sebagian warga Jakarta tidak boleh melintas di jalur busway.",
+            "Sebagian pengendara motor boleh melintas di jalur busway.",
+            "Warga Jakarta yang bukan pengendara motor boleh melintas di jalur busway."
+          ],
+          jawaban: 1,
+          pembahasan: "Sebagian warga Jakarta adalah pengendara motor, dan seluruh pengendara motor dilarang masuk busway, maka sebagian warga Jakarta tersebut dilarang melintas di jalur busway."
+        },
+        {
+          tanya: "Jika hujan turun deras, pertandingan sepak bola ditunda. Pertandingan sepak bola hari ini tidak ditunda. Maka...",
+          opsi: [
+            "Hujan turun sangat deras.",
+            "Hujan turun rintik-rintik.",
+            "Hujan tidak turun deras.",
+            "Penonton pulang ke rumah."
+          ],
+          jawaban: 2,
+          pembahasan: "Modus Tollens: Jika P maka Q. Tidak Q, maka Tidak P (Hujan tidak turun deras)."
+        },
+        {
+          tanya: "Toko A menjual baju lebih murah daripada Toko B. Toko C menjual baju lebih mahal daripada Toko B. Toko D menjual baju sama murahnya dengan Toko A. Toko manakah yang menjual baju paling mahal?",
+          opsi: ["Toko A", "Toko B", "Toko C", "Toko D"],
+          jawaban: 2,
+          pembahasan: "Urutan dari termurah ke termahal: (Toko A = Toko D) < Toko B < Toko C. Jadi Toko C paling mahal."
+        },
+        {
+          tanya: "Sebuah mesin dapat mencetak 120 lembar brosur dalam waktu 4 menit. Berapa lembar brosur yang dapat dicetak mesin tersebut dalam waktu 15 menit?",
+          opsi: ["360 lembar", "420 lembar", "450 lembar", "480 lembar"],
+          jawaban: 2,
+          pembahasan: "Kecepatan cetak = 120 / 4 = 30 lembar/menit. Dalam 15 menit = 30 × 15 = 450 lembar."
+        },
+        {
+          tanya: "Semua dokter memakai jas putih saat bertugas. Pak Andi sedang memakai jas putih. Simpulan yang paling tepat adalah...",
+          opsi: [
+            "Pak Andi pasti seorang dokter.",
+            "Pak Andi bukan seorang dokter.",
+            "Pak Andi belum tentu seorang dokter.",
+            "Pak Andi adalah perawat."
+          ],
+          jawaban: 2,
+          pembahasan: "Premis hanya menyatakan semua dokter memakai jas putih, bukan berarti hanya dokter yang memakai jas putih. Jadi Pak Andi belum tentu dokter."
+        },
+        {
+          tanya: "Lima siswa (Ani, Beni, Cici, Dedi, Eka) mengikuti ujian. Nilai Ani lebih tinggi dari Beni, tetapi lebih rendah dari Cici. Nilai Dedi lebih rendah dari Beni, sedangkan nilai Eka lebih tinggi dari Cici. Siapa yang mendapat nilai tertinggi?",
+          opsi: ["Ani", "Cici", "Dedi", "Eka"],
+          jawaban: 3,
+          pembahasan: "Urutan nilai dari tertinggi ke terendah: Eka > Cici > Ani > Beni > Dedi. Nilai tertinggi adalah Eka."
+        },
+        {
+          tanya: "Jika rajin berlatih soal, peluang lolos SNBT semakin besar. Rina tidak rajin berlatih soal. Kesimpulannya adalah...",
+          opsi: [
+            "Rina pasti tidak lolos SNBT.",
+            "Peluang Rina lolos SNBT kecil.",
+            "Tidak dapat ditarik kesimpulan yang pasti.",
+            "Rina mengikuti jalur mandiri."
+          ],
+          jawaban: 2,
+          pembahasan: "Dalam logika matematika, premis P → Q dengan kondisi ~P tidak menghasilkan kesimpulan mutlak (fallacy of denying the antecedent)."
+        }
+      ],
+      pk: [
+        {
+          tanya: "Jika 3x + 5 = 20, maka nilai dari 2x - 3 adalah...",
+          opsi: ["5", "7", "10", "13"],
+          jawaban: 1,
+          pembahasan: "3x = 20 - 5 → 3x = 15 → x = 5. Maka 2x - 3 = 2(5) - 3 = 10 - 3 = 7."
+        },
+        {
+          tanya: "Harga sebuah tas setelah mendapat diskon 20% adalah Rp160.000. Berapa harga tas tersebut sebelum didiskon?",
+          opsi: ["Rp180.000", "Rp192.000", "Rp200.000", "Rp210.000"],
+          jawaban: 2,
+          pembahasan: "Harga bayar = 80% dari harga awal. Harga awal = Rp160.000 / 0,8 = Rp200.000."
+        },
+        {
+          tanya: "Rata-rata nilai ulangan 4 siswa adalah 75. Jika ditambah nilai Budi, rata-ratanya menjadi 78. Berapakah nilai ulangan Budi?",
+          opsi: ["85", "88", "90", "92"],
+          jawaban: 2,
+          pembahasan: "Total nilai 4 siswa = 4 × 75 = 300. Total nilai 5 siswa = 5 × 78 = 390. Nilai Budi = 390 - 300 = 90."
+        },
+        {
+          tanya: "Sebuah persegi panjang memiliki panjang (2x + 3) cm dan lebar (x + 2) cm. Jika kelilingnya 34 cm, berapakah luas persegi panjang tersebut?",
+          opsi: ["60 cm²", "66 cm²", "70 cm²", "72 cm²"],
+          jawaban: 1,
+          pembahasan: "K = 2(p + l) → 34 = 2(3x + 5) → 17 = 3x + 5 → 3x = 12 → x = 4. Panjang = 11 cm, lebar = 6 cm. Luas = 11 × 6 = 66 cm²."
+        },
+        {
+          tanya: "Perbandingan umur Ayah dan Ibu adalah 5 : 4. Jika selisih umur mereka adalah 9 tahun, berapakah umur Ibu?",
+          opsi: ["32 tahun", "36 tahun", "40 tahun", "45 tahun"],
+          jawaban: 1,
+          pembahasan: "Selisih rasio = 5 - 4 = 1. Umur Ibu = (4 / 1) × 9 = 36 tahun."
+        },
+        {
+          tanya: "Hasil dari (2³ × 2⁴) : 2⁵ adalah...",
+          opsi: ["2", "4", "8", "16"],
+          jawaban: 1,
+          pembahasan: "Sifat eksponen: 2^(3 + 4 - 5) = 2² = 4."
+        },
+        {
+          tanya: "Dalam sebuah kotak terdapat 5 bola merah, 3 bola biru, dan 2 bola kuning. Jika diambil 1 bola secara acak, peluang terambilnya bola bukan merah adalah...",
+          opsi: ["0,2", "0,3", "0,5", "0,8"],
+          jawaban: 2,
+          pembahasan: "Total bola = 10. Bola bukan merah = 3 biru + 2 kuning = 5. Peluang = 5 / 10 = 0,5."
+        },
+        {
+          tanya: "Sebuah proyek pembangunan jembatan dapat diselesaikan oleh 12 pekerja dalam waktu 20 hari. Jika proyek harus selesai dalam 15 hari, berapa tambahan pekerja yang dibutuhkan?",
+          opsi: ["3 orang", "4 orang", "6 orang", "16 orang"],
+          jawaban: 1,
+          pembahasan: "Perbandingan berbalik nilai: 12 × 20 = P × 15 → 240 = 15P → P = 16 orang. Tambahan pekerja = 16 - 12 = 4 orang."
+        },
+        {
+          tanya: "Nilai dari 35% dari 240 adalah...",
+          opsi: ["74", "82", "84", "96"],
+          jawaban: 2,
+          pembahasan: "(35 / 100) × 240 = 0,35 × 240 = 84."
+        },
+        {
+          tanya: "Diketahui f(x) = 3x - 4. Nilai dari f(5) + f(2) adalah...",
+          opsi: ["11", "13", "15", "17"],
+          jawaban: 1,
+          pembahasan: "f(5) = 3(5) - 4 = 11. f(2) = 3(2) - 4 = 2. Jadi f(5) + f(2) = 11 + 2 = 13."
+        }
+      ],
+
+      inggris: [
+        {
+          tanya: "Read the text: 'Renewable energy sources, such as solar and wind power, are becoming increasingly popular because they produce little to no greenhouse gas emissions.' What is the main reason renewable energy is gaining popularity?",
+          opsi: [
+            "It is cheaper than fossil fuels.",
+            "It produces minimal greenhouse gas emissions.",
+            "It does not require any technology.",
+            "It is only available in sunny countries."
+          ],
+          jawaban: 1,
+          pembahasan: "Teks menyebutkan secara eksplisit: 'because they produce little to no greenhouse gas emissions'."
+        },
+        {
+          tanya: "If I _____ harder last year, I would have passed the entrance exam.",
+          opsi: ["study", "studied", "had studied", "have studied"],
+          jawaban: 2,
+          pembahasan: "Conditional Sentence Type 3 (penyesalan masa lampau) menggunakan pola: If + Past Perfect (had + V3), S + would have + V3."
+        },
+        {
+          tanya: "The word 'crucial' in the sentence 'Time management is crucial for students preparing for national exams' is closest in meaning to...",
+          opsi: ["Optional", "Essential", "Difficult", "Boring"],
+          jawaban: 1,
+          pembahasan: "'Crucial' berarti sangat penting, yang bersinonim dengan 'essential'."
+        },
+        {
+          tanya: "Neither the teacher nor the students _____ aware of the schedule change.",
+          opsi: ["is", "was", "were", "has been"],
+          jawaban: 2,
+          pembahasan: "Pada subjek 'Neither... nor...', kata kerja mengikuti subjek yang paling dekat dengannya ('the students' = jamak), sehingga menggunakan 'were'."
+        },
+        {
+          tanya: "By the time the train arrives, we _____ at the station for two hours.",
+          opsi: ["will wait", "will be waiting", "will have been waiting", "waited"],
+          jawaban: 2,
+          pembahasan: "Future Perfect Continuous Tense digunakan untuk menyatakan durasi kejadian yang masih berlangsung hingga titik waktu tertentu di masa depan."
+        },
+        {
+          tanya: "Text: 'Urbanization often leads to traffic congestion and air pollution, yet millions of people still migrate to big cities in search of better job opportunities.' What does the word 'yet' indicate in the sentence?",
+          opsi: ["Cause and effect", "Contrast", "Addition", "Sequence"],
+          jawaban: 1,
+          pembahasan: "Kata hubung 'yet' (namun/meskipun begitu) menunjukkan hubungan pertentangan (contrast) antara dampak negatif kota dan minat migrasi."
+        },
+        {
+          tanya: "The new library building _____ by the mayor next Monday.",
+          opsi: ["will inaugurate", "will be inaugurated", "is inaugurating", "inaugurated"],
+          jawaban: 1,
+          pembahasan: "Kalimat pasif masa depan (Future Passive): 'Gedung perpustakaan baru akan diresmikan (will be inaugurated) oleh walikota'."
+        },
+        {
+          tanya: "She avoided _____ him about the test results because she didn't want to make him sad.",
+          opsi: ["tell", "to tell", "telling", "told"],
+          jawaban: 2,
+          pembahasan: "Kata kerja 'avoid' selalu diikuti oleh Gerund (Verb-ing), sehingga menjadi 'avoided telling'."
+        },
+        {
+          tanya: "What is the antonym of the word 'abundant'?",
+          opsi: ["Plentiful", "Scarce", "Generous", "Massive"],
+          jawaban: 1,
+          pembahasan: "'Abundant' berarti melimpah, sedangkan lawan katanya adalah 'scarce' (langka/terbatas)."
+        },
+        {
+          tanya: "Text: 'Regular exercise not only improves physical health but also boosts mental well-being by releasing endorphins.' How does exercise improve mental health?",
+          opsi: [
+            "By increasing blood pressure",
+            "By releasing endorphins",
+            "By reducing sleep hours",
+            "By replacing healthy food"
+          ],
+          jawaban: 1,
+          pembahasan: "Dijelaskan di akhir kalimat: 'boosts mental well-being by releasing endorphins'."
+        }
+      ],
+
+      deret: [
+        {
+          tanya: "Tentukan angka berikutnya pada deret: 2, 5, 8, 11, 14, ...",
+          opsi: ["16", "17", "18", "19"],
+          jawaban: 1,
+          pembahasan: "Pola penambahan tetap +3 pada setiap suku: 14 + 3 = 17."
+        },
+        {
+          tanya: "Tentukan angka berikutnya pada deret: 3, 6, 12, 24, 48, ...",
+          opsi: ["72", "84", "96", "108"],
+          jawaban: 2,
+          pembahasan: "Pola perkalian ×2 pada setiap suku: 48 × 2 = 96."
+        },
+        {
+          tanya: "Tentukan angka berikutnya pada deret: 1, 4, 9, 16, 25, ...",
+          opsi: ["30", "32", "36", "49"],
+          jawaban: 2,
+          pembahasan: "Deret bilangan kuadrat (1², 2², 3², 4², 5²), maka suku berikutnya adalah 6² = 36."
+        },
+        {
+          tanya: "Tentukan dua angka berikutnya pada deret: 4, 7, 11, 16, 22, ..., ...",
+          opsi: ["28, 35", "29, 37", "29, 36", "30, 38"],
+          jawaban: 1,
+          pembahasan: "Pola penambahan bertingkat (+3, +4, +5, +6, +7, +8): 22 + 7 = 29, lalu 29 + 8 = 37."
+        },
+        {
+          tanya: "Tentukan angka berikutnya pada deret: 100, 95, 85, 70, 50, ...",
+          opsi: ["20", "25", "30", "35"],
+          jawaban: 1,
+          pembahasan: "Pola pengurangan bertingkat (-5, -10, -15, -20, -25): 50 - 25 = 25."
+        },
+        {
+          tanya: "Tentukan angka berikutnya pada deret larik ganda: 2, 10, 4, 20, 8, 40, ...",
+          opsi: ["12", "16", "60", "80"],
+          jawaban: 1,
+          pembahasan: "Terdapat dua larik berselang-seling: Larik ganjil (2, 4, 8, ...) dikali 2 → 8 × 2 = 16. Larik genap (10, 20, 40) dikali 2."
+        },
+        {
+          tanya: "Tentukan angka berikutnya pada deret Fibonacci: 1, 1, 2, 3, 5, 8, 13, ...",
+          opsi: ["18", "20", "21", "24"],
+          jawaban: 2,
+          pembahasan: "Deret Fibonacci (jumlahkan dua angka sebelumnya): 8 + 13 = 21."
+        },
+        {
+          tanya: "Tentukan angka berikutnya pada deret: 81, 27, 9, 3, ...",
+          opsi: ["0", "1", "1/3", "2"],
+          jawaban: 1,
+          pembahasan: "Pola pembagian dibagi 3 (:3) pada setiap suku: 3 : 3 = 1."
+        },
+        {
+          tanya: "Tentukan angka yang tepat untuk melengkapi titik-titik: 5, 10, 8, 16, 14, 28, ...",
+          opsi: ["24", "26", "30", "56"],
+          jawaban: 1,
+          pembahasan: "Pola berulang (×2, kemudian -2): 5×2=10, 10-2=8, 8×2=16, 16-2=14, 14×2=28, maka 28 - 2 = 26."
+        },
+        {
+          tanya: "Tentukan huruf berikutnya pada deret: A, C, F, J, O, ...",
+          opsi: ["S", "T", "U", "V"],
+          jawaban: 2,
+          pembahasan: "Konversi ke urutan abjad (1, 3, 6, 10, 15) dengan pola +2, +3, +4, +5, +6. Suku ke-6 adalah 15 + 6 = 21, yaitu huruf U."
+        }
+      ],
+      verbal: [
+        {
+          tanya: "SINONIM (Persamaan Kata): EVOKASI = ...",
+          opsi: [
+            "Penggugah rasa",
+            "Perpindahan penduduk",
+            "Penilaian ulang",
+            "Pengungsian darurat"
+          ],
+          jawaban: 0,
+          pembahasan: "Menurut KBBI, 'evokasi' berarti daya penggugah rasa (jangan tertukar dengan evakuasi yang berarti pengungsian)."
+        },
+        {
+          tanya: "SINONIM (Persamaan Kata): INSOMNIA = ...",
+          opsi: [
+            "Cemas berlebihan",
+            "Sulit tidur",
+            "Hilang ingatan",
+            "Mimpi buruk"
+          ],
+          jawaban: 1,
+          pembahasan: "Insomnia adalah gangguan yang menyebabkan penderitanya sulit tidur."
+        },
+        {
+          tanya: "SINONIM (Persamaan Kata): BONAFIDE = ...",
+          opsi: [
+            "Dapat dipercaya",
+            "Keuntungan besar",
+            "Perjanjian resmi",
+            "Modal utama"
+          ],
+          jawaban: 0,
+          pembahasan: "Bonafide berarti dapat dipercaya dengan baik atau jujur (biasanya merujuk pada reputasi perusahaan/lembaga)."
+        },
+        {
+          tanya: "ANTONIM (Lawan Kata): NOMADEN >< ...",
+          opsi: [
+            "Berpindah",
+            "Menetap",
+            "Terpencil",
+            "Tradisional"
+          ],
+          jawaban: 1,
+          pembahasan: "Nomaden berarti hidup berpindah-pindah dari satu tempat ke tempat lain, sehingga lawan katanya adalah menetap (sedenter)."
+        },
+        {
+          tanya: "ANTONIM (Lawan Kata): SKEPTIS >< ...",
+          opsi: [
+            "Ragu-ragu",
+            "Yakin",
+            "Curiga",
+            "Apatis"
+          ],
+          jawaban: 1,
+          pembahasan: "Skeptis berarti kurang percaya atau ragu-ragu terhadap keberhasilan/kebenaran sesuatu, sehingga lawan katanya adalah yakin atau optimis."
+        },
+        {
+          tanya: "ANTONIM (Lawan Kata): EPILOG >< ...",
+          opsi: [
+            "Penutup",
+            "Prolog",
+            "Dialog",
+            "Monolog"
+          ],
+          jawaban: 1,
+          pembahasan: "Epilog adalah bagian penutup pada karya sastra/drama, sedangkan lawan katanya adalah prolog (bagian pembuka)."
+        },
+        {
+          tanya: "ANALOGI (Padanan Hubungan): DOKTER : STETOSKOP = ...",
+          opsi: [
+            "Koki : Masakan",
+            "Pelukis : Kuas",
+            "Guru : Murid",
+            "Supir : Penumpang"
+          ],
+          jawaban: 1,
+          pembahasan: "Hubungan profesi dan alat kerja utamanya: Dokter bekerja menggunakan stetoskop, sebagaimana pelukis bekerja menggunakan kuas."
+        },
+        {
+          tanya: "ANALOGI (Padanan Hubungan): API : PANAS = ...",
+          opsi: [
+            "Es : Dingin",
+            "Air : Basah",
+            "Angin : Kencang",
+            "Gula : Putih"
+          ],
+          jawaban: 0,
+          pembahasan: "Hubungan sifat suhu yang ditimbulkan: Api menimbulkan sifat panas, sebagaimana es menimbulkan sifat dingin."
+        },
+        {
+          tanya: "ANALOGI (Padanan Hubungan): KERTAS : RIM = ...",
+          opsi: [
+            "Beras : Karung",
+            "Pakaian : Kodi",
+            "Buku : Halaman",
+            "Kayu : Hutan"
+          ],
+          jawaban: 1,
+          pembahasan: "Hubungan satuan jumlah baku: Kertas dihitung dalam satuan rim (500 lembar), sebagaimana pakaian/kain dihitung dalam satuan kodi (20 potong)."
+        },
+        {
+          tanya: "ANALOGI (Padanan Hubungan): HAUS : MINUM = ...",
+          opsi: [
+            "Lelah : Istirahat",
+            "Sakit : Dokter",
+            "Gelap : Lampu",
+            "Ngantuk : Kasur"
+          ],
+          jawaban: 0,
+          pembahasan: "Hubungan kondisi dan tindakan untuk mengatasinya: Jika merasa haus maka tindakannya adalah minum, jika merasa lelah maka tindakannya adalah istirahat."
+        }
+      ]
+    };
+
+    // Variabel Status Kuis
+    let kategoriAktif = "";
+    let daftarSoalAktif = [];
+    let indexSoal = 0;
+    let jawabanUser = [];
+    let pembahasanTerbuka = [];
+    let modeReview = false;
+    let timerInterval = null;
+    let sisaDetik = 900; // 15 menit per sesi
+
+    // Statistik Tersimpan di Perangkat (LocalStorage)
+    let stats = JSON.parse(localStorage.getItem("utbk_psikotes_stats")) || {
+      selesai: 0,
+      totalSkor: 0
+    };
+
+    function updateTampilanStats() {
+      document.getElementById("stat-selesai").innerText = stats.selesai;
+      const rata = stats.selesai > 0 ? Math.round(stats.totalSkor / stats.selesai) : 0;
+      document.getElementById("stat-rata").innerText = rata + "%";
+    }
+
+    // Fungsi Mulai Kuis
+    function mulaiKuis(kategori) {
+      kategoriAktif = kategori;
+      daftarSoalAktif = [...bankSoal[kategori]].sort(() => Math.random() - 0.5);
+      indexSoal = 0;
+      jawabanUser = new Array(daftarSoalAktif.length).fill(null);
+      pembahasanTerbuka = new Array(daftarSoalAktif.length).fill(false);
+      modeReview = false;
+      sisaDetik = 900;
+
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.remove("hidden");
+      document.getElementById("quiz-cat-title").innerText = namaKategori[kategori];
+
+      mulaiTimer();
+      tampilkanSoal();
+    }
+
+    function mulaiTimer() {
+      clearInterval(timerInterval);
+      updateTeksTimer();
+      timerInterval = setInterval(() => {
+        sisaDetik--;
+        updateTeksTimer();
+        if (sisaDetik <= 0) {
+          clearInterval(timerInterval);
+          selesaikanKuis();
+        }
+      }, 1000);
+    }
+
+    function updateTeksTimer() {
+      const menit = Math.floor(sisaDetik / 60);
+      const detik = sisaDetik % 60;
+      document.getElementById("timer-display").innerText =
+        String(menit).padStart(2, "0") + ":" + String(detik).padStart(2, "0");
+    }
+
+    function tampilkanSoal() {
+      const soal = daftarSoalAktif[indexSoal];
+      const total = daftarSoalAktif.length;
+
+      document.getElementById("q-number").innerText = `Soal ${indexSoal + 1} dari ${total}`;
+      document.getElementById("q-text").innerText = soal.tanya;
+      document.getElementById("progress-fill").style.width = `${((indexSoal + 1) / total) * 100}%`;
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+      const huruf = ["A", "B", "C", "D"];
+
+      soal.opsi.forEach((teksOpsi, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+
+        if (modeReview) {
+          if (idx === soal.jawaban) {
+            btn.classList.add("correct");
+          } else if (jawabanUser[indexSoal] === idx && idx !== soal.jawaban) {
+            btn.classList.add("wrong");
+          }
+        } else if (jawabanUser[indexSoal] === idx) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `<span class="opt-letter">${huruf[idx]}.</span><span>${teksOpsi}</span>`;
+        btn.onclick = () => {
+          if (!modeReview) {
+            jawabanUser[indexSoal] = idx;
+            tampilkanSoal();
+          }
+        };
+        optionsList.appendChild(btn);
+      });
+
+      const btnUnlock = document.getElementById("btn-unlock-pembahasan");
+      const boxPembahasan = document.getElementById("pembahasan-text");
+
+      if (pembahasanTerbuka[indexSoal] || modeReview) {
+        btnUnlock.classList.add("hidden");
+        boxPembahasan.classList.remove("hidden");
+        boxPembahasan.innerHTML = `<strong>✅ Kunci: ${huruf[soal.jawaban]}</strong><br>${soal.pembahasan}`;
+      } else {
+        btnUnlock.classList.remove("hidden");
+        boxPembahasan.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = indexSoal === 0;
+      document.getElementById("btn-prev").style.opacity = indexSoal === 0 ? "0.5" : "1";
+
+      const btnNext = document.getElementById("btn-next");
+      if (indexSoal === total - 1) {
+        btnNext.innerText = modeReview ? "Selesai Review" : "Selesai & Nilai";
+        btnNext.style.background = "#16a34a";
+      } else {
+        btnNext.innerText = "Selanjutnya";
+        btnNext.style.background = "var(--primary)";
+      }
+    }
+    function navigasiSoal(arah) {
+      const total = daftarSoalAktif.length;
+      if (arah === 1 && indexSoal === total - 1) {
+        if (modeReview) {
+          kembaliKeBeranda();
+        } else {
+          selesaikanKuis();
+        }
+        return;
+      }
+      indexSoal = Math.max(0, Math.min(total - 1, indexSoal + arah));
+      tampilkanSoal();
+    }
+
+    function selesaikanKuis() {
+      clearInterval(timerInterval);
+      let benar = 0;
+      daftarSoalAktif.forEach((soal, idx) => {
+        if (jawabanUser[idx] === soal.jawaban) benar++;
+      });
+
+      const total = daftarSoalAktif.length;
+      const salah = total - benar;
+      const skor = Math.round((benar / total) * 100);
+
+      stats.selesai += 1;
+      stats.totalSkor += skor;
+      localStorage.setItem("utbk_psikotes_stats", JSON.stringify(stats));
+      updateTampilanStats();
+
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("result-view").classList.remove("hidden");
+      document.getElementById("result-cat-name").innerText = namaKategori[kategoriAktif];
+      document.getElementById("result-score").innerText = skor;
+      document.getElementById("res-benar").innerText = benar;
+      document.getElementById("res-salah").innerText = salah;
+
+      tampilkanInterstitialAdMob();
+    }
+
+    function reviewJawaban() {
+      modeReview = true;
+      indexSoal = 0;
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.remove("hidden");
+      document.getElementById("timer-display").innerText = "REVIEW";
+      tampilkanSoal();
+    }
+
+    function kembaliKeBeranda() {
+      clearInterval(timerInterval);
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("home-view").classList.remove("hidden");
+    }
+
+    // Modal Alat Bantu (Kalkulator & Ringkasan Rumus)
+    function bukaModal(tipe) {
+      const modal = document.getElementById("tool-modal");
+      const title = document.getElementById("modal-title");
+      const body = document.getElementById("modal-body");
+      modal.classList.remove("hidden");
+
+      if (tipe === "rumus") {
+        title.innerText = "🧮 Kalkulator Cepat UTBK";
+        body.innerHTML = `
+          <div style="margin-bottom:12px;">
+            <label style="font-weight:600; display:block; margin-bottom:4px;">Hitung Persentase (% dari Angka):</label>
+            <div style="display:flex; gap:6px;">
+              <input type="number" id="calc-persen" placeholder="Persen (mis: 25)" style="width:45%; padding:8px; border:1px solid #cbd5e1; border-radius:8px;">
+              <input type="number" id="calc-nilai" placeholder="Nilai (mis: 240)" style="width:55%; padding:8px; border:1px solid #cbd5e1; border-radius:8px;">
+            </div>
+            <button onclick="hitungPersen()" style="margin-top:8px; width:100%; background:var(--primary); color:#fff; border:none; padding:8px; border-radius:8px; font-weight:600;">Hitung Hasil</button>
+            <div id="hasil-persen" style="margin-top:6px; font-weight:700; color:var(--success);"></div>
+          </div>
+          <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;">
+          <div>
+            <label style="font-weight:600; display:block; margin-bottom:4px;">Hitung Rata-rata (Pisahkan dengan koma):</label>
+            <input type="text" id="calc-rata-input" placeholder="Contoh: 75, 80, 85, 90" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:8px;">
+            <button onclick="hitungRata()" style="margin-top:8px; width:100%; background:var(--primary); color:#fff; border:none; padding:8px; border-radius:8px; font-weight:600;">Hitung Rata-rata</button>
+            <div id="hasil-rata" style="margin-top:6px; font-weight:700; color:var(--success);"></div>
+          </div>
+        `;
+      } else {
+        title.innerText = "📖 Ringkasan Rumus & Trik Cepat";
+        body.innerHTML = `
+          <p style="margin-bottom:8px;"><strong>1. Logika Penalaran (Silogisme & Tollens):</strong><br>
+          • Jika P → Q dan Q → R, maka P → R.<br>
+          • Jika P → Q dan terjadi ~Q (tidak Q), maka kesimpulannya ~P.</p>
+          <p style="margin-bottom:8px;"><strong>2. Aritmatika & Persentase Cepat:</strong><br>
+          • Harga sebelum diskon = Harga Bayar ÷ (100% - %Diskon).<br>
+          • Perbandingan berbalik nilai (pekerja & waktu): P1 × W1 = P2 × W2.</p>
+          <p style="margin-bottom:8px;"><strong>3. Trik Deret Angka Psikotes:</strong><br>
+          • Cek selisih antar angka berdekatan terlebih dahulu (+, -, ×, ÷).<br>
+          • Jika pola melompat acak, cek larik ganda (lompat 1 atau 2 angka).</p>
+          <p><strong>4. Trik Verbal & Analogi:</strong><br>
+          • Buat kalimat penghubung yang spesifik antara dua kata di soal, lalu terapkan kalimat yang sama persis pada pilihan jawaban.</p>
+        `;
+      }
+    }
+
+    function tutupModal() {
+      document.getElementById("tool-modal").classList.add("hidden");
+    }
+
+    function hitungPersen() {
+      const p = parseFloat(document.getElementById("calc-persen").value) || 0;
+      const n = parseFloat(document.getElementById("calc-nilai").value) || 0;
+      document.getElementById("hasil-persen").innerText = `Hasil: ${(p / 100) * n}`;
+    }
+
+    function hitungRata() {
+      const raw = document.getElementById("calc-rata-input").value;
+      const nums = raw.split(",").map(x => parseFloat(x.trim())).filter(x => !isNaN(x));
+      if (nums.length === 0) return;
+      const sum = nums.reduce((a, b) => a + b, 0);
+      document.getElementById("hasil-rata").innerText = `Rata-rata: ${(sum / nums.length).toFixed(2)} (Total: ${sum})`;
+    }
+    // ============================================================
+    // KONFIGURASI ADMOB (GANTI DENGAN ID UNIT IKLAN ADMOB ANDA)
+    // ============================================================
+    const ADMOB_CONFIG = {
+      appId: "ca-app-pub-3940256099942544~3347511713",          // Ganti dengan App ID AdMob Anda
+      bannerId: "ca-app-pub-3940256099942544/6300978111",       // Ganti dengan Banner Unit ID
+      interstitialId: "ca-app-pub-3940256099942544/1033173712", // Ganti dengan Interstitial Unit ID
+      rewardedId: "ca-app-pub-3940256099942544/5224354917",     // Ganti dengan Rewarded Unit ID
+      isTesting: true // Ubah ke false saat rilis resmi di Amazon Appstore
+    };
+
+    // Fungsi Rewarded AdMob (Membuka Pembahasan Soal)
+    function tontonIklanPembahasan() {
+      const btn = document.getElementById("btn-unlock-pembahasan");
+      btn.disabled = true;
+      btn.innerText = "⏳ Memuat Video Iklan...";
+
+      // 1. Jika dibungkus dengan Cordova / Capacitor AdMob Plugin
+      if (window.admob && window.admob.rewarded) {
+        window.admob.rewarded.show().then(() => {
+          bukaKunciPembahasan();
+        }).catch(() => {
+          bukaKunciPembahasan(); // Fallback jika iklan gagal dimuat
+        });
+        return;
+      }
+
+      // 2. Jika dibungkus menggunakan Android WebView JavaScript Interface (AndroidBridge)
+      if (window.AndroidBridge && typeof window.AndroidBridge.showRewardedAd === "function") {
+        window.AndroidBridge.showRewardedAd(ADMOB_CONFIG.rewardedId);
+        // Panggil window.onRewardedAdCompleted() dari kode Java/Kotlin Android Anda
+        return;
+      }
+
+      // 3. Simulasi di Browser Web / Preview
+      setTimeout(() => {
+        bukaKunciPembahasan();
+      }, 1200);
+    }
+
+    function bukaKunciPembahasan() {
+      pembahasanTerbuka[indexSoal] = true;
+      const btn = document.getElementById("btn-unlock-pembahasan");
+      btn.disabled = false;
+      btn.innerText = "🎬 Tonton Video & Buka Pembahasan";
+      tampilkanSoal();
+    }
+
+    // Callback global untuk dipanggil dari Android Native WebView setelah video selesai
+    window.onRewardedAdCompleted = function () {
+      bukaKunciPembahasan();
+    };
+
+    // Fungsi Interstitial AdMob (Muncul saat selesai tryout)
+    function tampilkanInterstitialAdMob() {
+      if (window.admob && window.admob.interstitial) {
+        window.admob.interstitial.show().catch(() => {});
+      } else if (window.AndroidBridge && typeof window.AndroidBridge.showInterstitialAd === "function") {
+        window.AndroidBridge.showInterstitialAd(ADMOB_CONFIG.interstitialId);
+      }
+    }
+
+    // Inisialisasi saat aplikasi pertama kali dibuka
+    document.addEventListener("DOMContentLoaded", () => {
+      updateTampilanStats();
+      if (window.admob && window.admob.banner) {
+        window.admob.banner.show({
+          id: ADMOB_CONFIG.bannerId,
+          position: "bottom"
+        }).catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
